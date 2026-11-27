@@ -60,13 +60,13 @@ namespace Aspose.PSD.FileFormats.Psd
 
             while (resourcesReader.Position < resourcesEnd)
             {
-                UnknownResource? resource = UnknownResource.Load(resourcesReader, resourcesEnd);
-                if (resource == null)
-                {
-                    break;
-                }
-
+                UnknownResource resource = UnknownResource.Load(resourcesReader, resourcesEnd);
                 resourcesList.Add(resource);
+            }
+
+            if (resourcesReader.Position != resourcesEnd)
+            {
+                throw new PsdLoadException($"Malformed Image Resources section: incomplete block at offset {resourcesReader.Position}.");
             }
 
             return new ImageResourcesSection(rawData, resourcesList.ToArray());
