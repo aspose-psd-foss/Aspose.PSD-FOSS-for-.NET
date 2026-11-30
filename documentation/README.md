@@ -7,12 +7,15 @@ If you are new to the project, read these pages in order:
 1. Getting Started — what the library is for and how to run the first example.
 2. Basic PSD Operations — the supported workflows and public API shape.
 3. Supported Features and Limitations — the exact scope boundaries.
+4. Build and Packaging — target frameworks, local builds, and the versioned release process.
 
 ## Contents
 
 - [Getting Started](getting-started.md)
 - [Basic PSD Operations](developer-guide/basic-psd-operations.md)
 - [Supported Features and Limitations](limitations.md)
+- [Build and Packaging](build-and-packaging.md)
+- [26.11 Release Notes](../release-notes/aspose-psd-foss-for-net-26-11-release-notes.md)
 
 ## Samples
 

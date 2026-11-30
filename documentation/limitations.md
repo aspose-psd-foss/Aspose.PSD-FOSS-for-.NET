@@ -33,4 +33,5 @@ This page is the contract for what a new developer should assume about the proje
 - The library is not an open-source clone of the full commercial Aspose.PSD product.
 - The implementation intentionally focuses on a small safe subset of PSD/PSB behavior.
 - Unknown sections are preserved where possible, but not all PSD/PSB structures are interpreted semantically.
+- Malformed Image Resources blocks are rejected during loading rather than preserved as a partially parsed section.
 - The safest assumption is that the library supports structural inspection and limited metadata edits, not general Photoshop document processing.
