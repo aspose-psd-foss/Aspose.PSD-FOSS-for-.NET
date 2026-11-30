@@ -15,6 +15,10 @@ The library currently supports four main workflows:
 
 Use `Image.Load(string)` or `Image.Load(Stream)` and cast the result to `PsdImage` to open a PSD/PSB document in the Aspose.PSD-compatible style.
 
+`Image.Load` delegates to the public `ImageLoader.Load(string)` or `ImageLoader.Load(Stream)` entry point. `ImageLoader.Load` returns `object`, so application code that needs image members should normally use `Image.Load` or `PsdImage.Load`.
+
+Image resources are inspected as generic blocks without interpreting resource IDs. If a block has an invalid signature, a truncated name or required padding, an invalid payload length (truncated, negative, or beyond the section), or a truncated payload, loading fails with `PsdLoadException`. The message identifies the damaged field and gives the block's offset relative to the start of the Image Resources payload. Correct blocks remain raw-preserved for a save without mutations.
+
 Supported document metadata:
 
 - `Width`
@@ -35,6 +39,8 @@ Supported document metadata:
 Internal diagnostics preserve parsed resource, color data, image data, channel, mask, and blending-range details for tests and implementation verification. Those diagnostic DTOs are intentionally not part of the public API when they do not exist in the commercial Aspose.PSD surface.
 
 Some official properties are present as explicit compatibility stubs and throw `NotSupportedException` when the current FOSS build cannot safely update the underlying PSD structures.
+
+`BuildVersionInfo` exposes the library's assembly version, file version, product name, major and minor product versions, and release date. These values describe the assembly build; `image.Version` is the Aspose.PSD-compatible document API value and does not report the library version.
 
 ## Inspect Layers
 

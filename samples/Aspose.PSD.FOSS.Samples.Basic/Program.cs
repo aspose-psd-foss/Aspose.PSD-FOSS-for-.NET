@@ -2,6 +2,7 @@
 // This sample loads a PSD/PSB document and prints document-level metadata
 // using the supported Aspose.PSD-compatible public API subset.
 
+using Aspose.PSD;
 using Aspose.PSD.FileFormats.Psd;
 using Aspose.PSD.FOSS.Samples.Common;
 
@@ -19,7 +20,7 @@ namespace Aspose.PSD.Samples.Basic
         /// <param name="args">Optional command-line arguments: [input.psd].</param>
         private static void Main(string[] args)
         {
-            string inputPath = SamplePathHelper.ResolveInputPath(args);
+            string? inputPath = SamplePathHelper.ResolveInputPath(args);
             if (inputPath == null)
             {
                 PrintUsage();

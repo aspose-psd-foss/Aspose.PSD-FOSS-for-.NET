@@ -32,6 +32,7 @@ Do not use Aspose.PSD.FOSS when you need to:
 - The library parses only a small supported subset of the PSD/PSB format.
 - Known structures are exposed through a compact public API.
 - Image resources are exposed through lightweight unknown-only summaries rather than ID-specific semantic reconstruction.
+- Malformed image resource blocks cause loading to fail with `PsdLoadException` instead of returning partial resource summaries.
 - Unsupported sections are preserved as raw bytes where possible.
 - When you mutate supported metadata, the library rewrites only the affected supported structures and keeps the rest of the file in raw-preserved form.
 
@@ -49,11 +50,12 @@ Do not use Aspose.PSD.FOSS when you need to:
 
 ## Requirements
 
-- .NET 10.0 SDK or later
+- .NET 10 SDK to build the repository and run its sample projects.
+- The library targets both `netstandard2.1` and `net10.0`; choose a runtime compatible with one of those targets for your application.
 
 ## Installation
 
-The package metadata is defined in this repository, but `Aspose.PSD.FOSS` is not published to NuGet yet.
+dotnet add package Aspose.PSD.FOSS --version 26.11.0
 
 Build the package locally:
 
@@ -168,6 +170,9 @@ Markdown documentation is available in the repository:
 - `documentation/getting-started.md`
 - `documentation/developer-guide/basic-psd-operations.md`
 - `documentation/limitations.md`
+- `documentation/build-and-packaging.md`
+
+The repository also contains [26.11 release notes](release-notes/aspose-psd-foss-for-net-26-11-release-notes.md) and the MIT [license](LICENSE.txt).
 
 ## Supported Scope
 

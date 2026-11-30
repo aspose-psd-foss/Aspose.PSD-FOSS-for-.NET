@@ -10,24 +10,26 @@ This library is intentionally narrow in scope. It does not render Photoshop docu
 
 ## Requirements
 
-- .NET 10.0 SDK or later
+- .NET 10 SDK to build the repository and run the samples.
+- The library targets `netstandard2.1` and `net10.0` for consuming applications.
 
 ## Build the Package Locally
 
-`Aspose.PSD.FOSS` is not published to NuGet yet. Build the package from this repository:
+Build both library targets and create a local package:
 
 ```bash
-dotnet pack src/Aspose.PSD.FOSS/Aspose.PSD.FOSS.csproj -c Release
+dotnet build src/Aspose.PSD.FOSS/Aspose.PSD.FOSS.csproj -c Release
 ```
 
-The generated `.nupkg` file will be placed under `src/Aspose.PSD.FOSS/bin/Release/`.
+The build produces `Aspose.PSD.FOSS.1.0.0.nupkg` under `src/Aspose.PSD.FOSS/bin/Release/`, with `netstandard2.1` and `net10.0` assemblies.
 
-If you want to install it through a local NuGet source:
+From the repository root, replace the example project path and add the local package:
 
 ```bash
-dotnet nuget add source src/Aspose.PSD.FOSS/bin/Release --name AsposePsdFossLocal
-dotnet add package Aspose.PSD.FOSS --source AsposePsdFossLocal
+dotnet add path/to/YourProject.csproj package Aspose.PSD.FOSS --version 1.0.0 --source src/Aspose.PSD.FOSS/bin/Release
 ```
+
+The separately versioned release package uses a `.nuspec` and release script; see [Build and Packaging](build-and-packaging.md).
 
 ## First 5 Minutes
 
