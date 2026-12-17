@@ -111,8 +111,8 @@ PSD/PSB parsing and writing are implemented natively within the library.
 ### Native and System Requirements
 
 - Multi-targets `netstandard2.1` and `net10.0` — usable from any netstandard2.1-compatible
-  runtime (.NET 6.0+, .NET Framework 4.6.1+ with the right workload) as well as .NET 10.0
-  directly; the .NET 10 SDK is required to build the repository and run its sample projects.
+  runtime (for example .NET 6.0+) as well as .NET 10.0 directly; the .NET 10 SDK is required
+  to build the repository and run its sample projects.
 
 ### Development Dependencies
 
@@ -126,6 +126,7 @@ None of these are referenced by the main library project; they apply only to
 ## Quick Start
 
 ```csharp
+using System;
 using Aspose.PSD;
 using Aspose.PSD.FileFormats.Core.Blending;
 using Aspose.PSD.FileFormats.Psd;
@@ -175,6 +176,7 @@ flattened PSD (`image.IsFlatten`), and indexing `image.Layers[0]` would throw
 ### Change Several Layer Properties at Once Before Saving
 
 ```csharp
+using System;
 using Aspose.PSD;
 using Aspose.PSD.FileFormats.Core.Blending;
 using Aspose.PSD.FileFormats.Psd;
