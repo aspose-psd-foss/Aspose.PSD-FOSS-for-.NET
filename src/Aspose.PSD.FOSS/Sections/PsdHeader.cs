@@ -54,6 +54,11 @@ namespace Aspose.PSD.FileFormats.Psd
         public ColorModes ColorMode { get; private set; }
 
         /// <summary>
+        /// Gets the color mode declared at load time, before any header edits.
+        /// </summary>
+        internal ColorModes OriginalColorMode { get; private set; }
+
+        /// <summary>
         /// Gets the raw PSD container version: 1 for PSD and 2 for PSB.
         /// </summary>
         public int Version => (int)FormatVersion;
@@ -110,6 +115,7 @@ namespace Aspose.PSD.FileFormats.Psd
                 Channels = channels,
                 BitDepth = bitDepth,
                 ColorMode = colorMode,
+                OriginalColorMode = colorMode,
                 FormatVersion = version
             };
         }

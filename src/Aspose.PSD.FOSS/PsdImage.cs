@@ -1,4 +1,5 @@
 using Aspose.PSD.FileFormats.Psd.Layers;
+using Aspose.PSD.ImageOptions;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -196,6 +197,16 @@ namespace Aspose.PSD.FileFormats.Psd
         internal bool HasMergedImageData => _document.ImageData.RawData.Length > 0;
 
         /// <summary>
+        /// Gets the stored composite bytes following the compression field without copying them.
+        /// </summary>
+        internal ReadOnlySpan<byte> CompositeData => _document.ImageData.RawData;
+
+        /// <summary>
+        /// Gets the parsed composite layout without copying the RLE row table.
+        /// </summary>
+        internal ImageDataStructure CompositeStructure => _document.ImageData.Structure;
+
+        /// <summary>
         /// Gets the compression method used by the merged image data section.
         /// </summary>
         public CompressionMethod Compression => _document.ImageData.Compression;
@@ -316,6 +327,25 @@ namespace Aspose.PSD.FileFormats.Psd
             var image = new PsdImage(stream, leaveOpen);
             image._document = PsdImageLoader.Load(stream, leaveOpen);
             return image;
+        }
+
+        /// <summary>
+        /// Validates the entire saved composite and prepares the requested area for PNG export
+        /// without rendering the layers. Writing begins when the caller invokes the returned delegate.
+        /// </summary>
+        /// <param name="options">The <see cref="PngOptions"/> for PNG export.</param>
+        /// <param name="boundsRectangle">The area to export, or <see cref="Rectangle.Empty"/> for the whole canvas.</param>
+        /// <returns>A delegate that writes the PNG at the current stream position and leaves the stream open.</returns>
+        internal override Action<Stream> PrepareExport(ImageOptionsBase options, Rectangle boundsRectangle)
+        {
+            if (_disposed) throw new ObjectDisposedException(nameof(PsdImage));
+            if (options is PngOptions)
+            {
+                Rectangle area = boundsRectangle.IsEmpty ? Bounds : boundsRectangle;
+                return new PngCompositeWriter(this, area).Write;
+            }
+
+            return base.PrepareExport(options, boundsRectangle);
         }
 
         /// <summary>
